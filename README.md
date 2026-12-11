@@ -100,11 +100,6 @@ kullanıyoruz; kilit ekranında görünüyor. `WorkManager` her 90 dakikada bir 
 açıkken yine de kaydırıp silmene izin veriyor; bu yüzden bir `deleteIntent` ekledik: bildirim
 silinirse `WordDismissReceiver` aynı kelimeyi anında geri koyuyor.
 
-**Kelime neden artık AlarmManager ile?** İlk sürümde WorkManager kullanıyorduk ama Xiaomi
-gibi telefonlar pil için arka plan işlerini saatlerce erteledi, kelime değişmedi. Artık sabah
-alarmıyla aynı sistem: 90 dk sonrasına alarm → `WordAlarmReceiver` yeni kelimeyi gösterir →
-bir sonraki alarmı kurar. Bildirimde kelimenin geldiği saat de yazıyor.
-
 ### Şiirler (internetten)
 - **İngilizce:** Ayarlar'da "internetten getir" açıksa **PoetryDB**'den (ücretsiz, anahtarsız)
   rastgele kısa bir şiir gelir. Gün boyunca aynı kalsın diye telefona kaydedilir.
@@ -123,19 +118,6 @@ bir sonraki alarmı kurar. Bildirimde kelimenin geldiği saat de yazıyor.
   izinsiz kopyalıyor). Onun yerine **kendi internet listen**: bir JSON dosyasını internete koyup
   adresini Ayarlar › Günün şiiri › "Kendi şiir listen" kısmına yazıyorsun. Uygulama listeyi
   indirip telefona kaydeder, günde bir kez kendiliğinden günceller.
-
-**Listeyi GitHub'a koymak:**
-1. GitHub'da yeni bir **public** repo aç (örn. `siirlerim`).
-2. Projedeki `vikikaynak_siirler.json` dosyasını (ya da `siir-listesi-ornek.json` biçiminde kendi dosyanı)
-   `siirler.json` adıyla yükle.
-3. Dosyayı aç → **Raw** butonuna bas → adres çubuğundaki adresi kopyala
-   (`https://raw.githubusercontent.com/...` ile başlar).
-4. Bu adresi uygulamada "Kendi şiir listen" alanına yapıştır → **Kaydet ve indir**.
-Sonra şiir eklemek için GitHub'da dosyayı düzenlemen yeterli (telefondan bile), uygulamayı
-yeniden kurmana gerek yok. Her şiirin `id`'si farklı olmalı.
-
-**Şiir dili:** Ayarlar'dan Türkçe / İngilizce seçiliyor. Her şiirin JSON'da `lang` alanı var,
-günün şiiri sadece seçili dildekiler arasından geliyor.
 
 ### Hava durumu her saat
 Son hava durumu telefona kaydedilir; uygulama açılınca hemen görünür. 1 saatten eskiyse yenilenir,
@@ -190,9 +172,3 @@ istersen Room'a geçmek iyi bir sonraki adım olur.
 
 ---
 
-## Sonraki adım fikirleri
-- Ana ekran widget'ı (Glance kütüphanesi)
-- Görevlerde haftalık ilerleme grafiği
-- Hava durumuna göre spor önerisi ("yağmur var, merdiven kardiyo yap")
-- Şiir okunurken sesli okuma (TextToSpeech)
-- Haberleri yapay zekâ ile tek cümlede özetlemek
